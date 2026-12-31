@@ -1,4 +1,20 @@
-"""Writes index.html. Run: python3 build.py"""
+"""Writes index.html. Run: python3 build.py
+
+Set CONTACT_EMAIL to show an email address. Without it, the address already on the page is kept.
+"""
+import os,re
+from pathlib import Path
+old=Path("index.html").read_text() if Path("index.html").exists() else ""
+found=re.search(r'href="mailto:([^"]+)"',old)
+EMAIL=os.environ.get("CONTACT_EMAIL") or (found.group(1) if found else "")
+LINKEDIN="https://www.linkedin.com/in/mekkial-bilal"
+top_email=f'<a href="mailto:{EMAIL}">Email</a>' if EMAIL else ""
+if EMAIL:
+    contact=f'<a class="cta" href="mailto:{EMAIL}">Email me</a><a href="{LINKEDIN}">LinkedIn</a>'
+    addr=f'<p class="addr">{EMAIL}</p>'
+else:
+    contact=f'<a class="cta" href="{LINKEDIN}">Message me on LinkedIn</a>'
+    addr=""
 P=[
 ("tacit","Tacit","1:21","https://github.com/mekkial/tacit","Turns meeting recordings into summaries, tasks and answers. Every answer links to the moment in the audio it came from.","Next.js, pgvector, Gemini","",("#fbf8f1","#1b1613","#6b5e51","#b04817","#e6dcc9"),"Tacit answering a question across several meetings"),
 ("gigbid","GigBid","1:27","https://github.com/mekkial/Gigbid","AI agents find freelance jobs, skip the scams and draft proposals backed by evidence. Nothing is sent until you approve it.","LangGraph, FastAPI, React","",("#f7f7fb","#0a0a0b","#5a5d6d","#2f4dff","#dfe1ec"),"GigBid's proposal studio with a draft waiting for approval"),
@@ -48,7 +64,7 @@ html=f'''<!DOCTYPE html>
 <a class="skip" href="#tacit">Skip to the films</a>
 <header>
 <div class="wrap">
-<div class="top"><span class="name">Mekkial Bilal</span><a href="https://github.com/mekkial">GitHub</a></div>
+<div class="top"><span class="name">Mekkial Bilal</span><div class="links">{top_email}<a href="{LINKEDIN}">LinkedIn</a><a href="https://github.com/mekkial">GitHub</a></div></div>
 <h1>I build AI agents that can be checked, and the web apps around them.</h1>
 <nav aria-label="Films"><ul>{"".join(f'<li><a href="#{p[0]}">{p[1]}</a></li>' for p in P)}</ul></nav>
 </div>
@@ -66,7 +82,8 @@ html=f'''<!DOCTYPE html>
 <li>Full-stack web apps with Next.js, React, FastAPI and PostgreSQL</li>
 </ul>
 <p>I'm a computer science student at FAST NUCES, class of 2027, based in Islamabad.</p>
-<a class="cta" href="https://github.com/mekkial">View my GitHub profile</a>
+<div class="contact">{contact}<a href="https://github.com/mekkial">GitHub</a></div>
+{addr}
 </div>
 </div>
 </footer>

@@ -16,6 +16,7 @@ ul{list-style:none}
 h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .top{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
 .top a{padding-block:10px}
+.links{display:flex;gap:clamp(16px,2vw,28px)}
 .name{font-weight:600}
 h1{font-size:clamp(2.1rem,3.6vw,3.5rem);line-height:1.08;max-width:30ch;margin-top:clamp(12px,1.2vw,20px)}
 nav ul{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
@@ -46,6 +47,9 @@ footer ::selection{color:#211a15}
 .foot li{font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.4;padding-block:14px;border-bottom:1px solid #4a3d33}
 .foot li:first-child{padding-top:4px}
 .foot p{color:#cfc0b0;margin:26px 0 24px;max-width:60ch}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.contact a:not(.cta){padding-block:10px}
+.foot .addr{margin:16px 0 0;user-select:all}
 .cta{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:#fbf8f1;color:#211a15;font-weight:600;text-decoration:none}
 .cta:hover{background:#f0a273;color:#211a15}
 @media(max-width:1020px){.work,.foot{grid-template-columns:minmax(0,1fr)}.work{gap:24px}}
