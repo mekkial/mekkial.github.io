@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training Platform: how it was built | Mekkial Bilal</title>
+<meta name="description" content="How I built a training platform for many companies with NestJS, Next.js and PostgreSQL.">
+<link rel="canonical" href="https://mekkial.github.io/training-platform.html">
+<meta property="og:title" content="Training Platform: how it was built">
+<meta property="og:description" content="How I built a training platform for many companies with NestJS, Next.js and PostgreSQL.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mekkial.github.io/training-platform.html">
+<meta property="og:image" content="https://mekkial.github.io/posters/training-platform-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdf6ef">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="case" style="--bg:#fdf6ef;--ink:#17151f;--mute:#665f70;--accent:#6d4bd8;--line:#e6dce6">
+<a class="skip" href="#main">Skip to the case study</a>
+<header>
+<div class="wrap">
+<div class="top"><a class="name" href="./">Mekkial Bilal</a><div class="links"><a href="https://www.linkedin.com/in/mekkial-bilal">LinkedIn</a><a href="https://github.com/mekkial">GitHub</a></div></div>
+<h1>One training system for many companies</h1>
+<p class="lead">The client wanted to sell one training platform to many companies, with each company's data, colours and limits kept apart.</p>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<div class="player">
+<video controls playsinline preload="none" poster="posters/training-platform.webp" width="1920" height="1080" aria-label="Training Platform film. The training platform playing a food safety lesson, with later lessons locked."><source src="films/training-platform.mp4" type="video/mp4"></video>
+<button class="play" type="button" hidden aria-label="Play the Training Platform film, 1:48"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg><span>Play film</span><span class="t">1:48</span></button>
+<p class="err" role="alert" hidden>This film didn't load. <a href="films/training-platform.mp4">Open the video file</a> or reload the page.</p>
+</div>
+<dl class="facts">
+<div><dt>My part</dt><dd>Main developer in a team of three, across the backend, both web apps and the database</dd></div>
+<div><dt>Built with</dt><dd>NestJS, Next.js, React, TypeScript, PostgreSQL, Prisma, Redis, Docker</dd></div>
+<div><dt>Tested by</dt><dd>More than 450 automated API tests, run on every change</dd></div>
+</dl>
+<h2>What it does</h2>
+<div class="step"><figure><img src="shots/limits.webp" width="1400" height="715" loading="lazy" alt="Platform owner: limits and features for one company"></figure><div><h3>Each company gets its own limits</h3><p>The platform owner decides how many staff, courses and videos a company can have, and which features it can use. The server enforces these limits, so hiding a button is never the only protection.</p></div></div>
+<div class="step"><figure><img src="shots/quiz.webp" width="1400" height="715" loading="lazy" alt="A passed quiz at the end of a lesson"></figure><div><h3>Lessons can't be skipped</h3><p>Staff watch lessons in order and pass a quiz to open the next one. Skipping ahead is refused by the server, not just by the video player.</p></div></div>
+<div class="step"><figure><img src="shots/certificate.webp" width="1400" height="715" loading="lazy" alt="An employee's certificate and completed workshop"></figure><div><h3>Workshops end in a certificate</h3><p>An employee asks for a place, their branch manager approves it and the trainer marks who came. The certificate is then issued with an expiry date.</p></div></div>
+<div class="step"><figure><img src="shots/dashboard.webp" width="1400" height="715" loading="lazy" alt="Admin dashboard with certificate and course numbers"></figure><div><h3>Admins see who is ready</h3><p>One screen shows valid, due and expired certificates, along with course progress and quiz scores.</p></div></div>
+<h2>How it is built</h2>
+<div class="prose">
+<div><h3>Separate data for every company</h3>
+<p>Each company has its own section of the database, called a schema, and its own web address. The server works out the company from the address before it reads anything.</p></div>
+<div><h3>Three kinds of sign-in</h3>
+<p>A company can use a password, a one-time code by text message, or a password followed by a code.</p></div>
+<div><h3>Permissions the company controls</h3>
+<p>Each company's admin decides what every role can see and change. Platform actions and company actions are logged separately.</p></div>
+<div><h3>Two web apps, one API</h3>
+<p>The platform owner has one portal. Admins, branch managers, trainers and staff share another, and each sees only their own part of it.</p></div>
+</div>
+<p class="note">This is client work, so the code is private and the client isn't named. The film and pictures show the real app with invented companies and people. I can walk you through the design on a call.</p>
+</div>
+</main>
+<footer>
+<div class="wrap foot">
+<h2>Need something like this?</h2>
+<div>
+<p>I build web apps and AI agents, and I'm open to freelance projects and job offers.</p>
+<div class="contact"><a class="cta" href="https://www.linkedin.com/in/mekkial-bilal">Message me on LinkedIn</a><a href="./">See my other films</a></div>
+
+</div>
+</div>
+</footer>
+<script src="player.js"></script>
+</body>
+</html>
